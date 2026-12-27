@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": "minecraft:green_dye"
+  },
+  "result": {
+    "id": "green_screen:green_screen_block"
+  }
+}

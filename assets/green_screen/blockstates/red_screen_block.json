@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "green_screen:block/red_screen_block"
+    }
+  }
+}

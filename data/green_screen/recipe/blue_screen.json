@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:blue_dye"
+  },
+  "result": {
+    "id": "green_screen:blue_screen_block"
+  }
+}

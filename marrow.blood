@@ -1,0 +1,21 @@
+// Unofficial Marrow port of Green Screen (MIT).
+// Not made by, endorsed by, or affiliated with the upstream author.
+Mod {
+    id: "greenscreen"
+    name: "Green Screen (Unofficial Marrow Port)"
+    version: "0.0.1"
+    description: "Red, green and blue blocks in one flat colour for chroma keying. Unofficial Marrow port of Green Screen."
+    side: .Both
+    sdk: "^0.3.18"
+    mc: ["26.4.1"]
+    license: "MIT"
+    authors: ["G9Pedro", "woodiertexas (upstream)"]
+    repo: "https://github.com/G9Pedro/marrow-greenscreen"
+    homepage: "https://github.com/G9Pedro/marrow-greenscreen"
+    issues: "https://github.com/G9Pedro/marrow-greenscreen/issues"
+    icon: "assets/green_screen/icon.png"
+    namespaces: ["green_screen"]
+    caps: []
+    hooks: []
+    deps: []
+}

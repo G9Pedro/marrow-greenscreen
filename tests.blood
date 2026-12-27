@@ -1,0 +1,21 @@
+namespace greenscreen
+
+test "three blocks a hand breaks at once, that drop themselves and have items" {
+    let b: content.ContentPackBuilder = content.ContentPackBuilder.new()
+    register_content(mut b)
+    let .Ok(raw) = content.ContentPackBuilder.finish_checked(move b) else { assert false; return }
+    let r: [u8] = raw.view_of()
+    let .Ok(view) = content.ContentPackView.open(r) else { assert false; return }
+    assert view.count(content.TBL_BLOCK) == 3u32
+    assert view.count(content.TBL_ITEM) == 3u32
+    let names: [str; 3] = paths()
+    for i in 0u64..3u64 {
+        let .Some(block) = content.find_block(r, content.id_hash(NS, names[i])) else { assert false; return }
+        assert block.hardness == 0.0f32 && block.min_tool_tier == content.TOOL_TIER_HAND
+        assert (block.flags & content.BLK_DROPS_SELF) != 0u32
+        assert (block.flags & content.BLK_OPAQUE) != 0u32
+        // The glow is only in the model: a screen lights nothing around it, as upstream's.
+        assert block.light_level == 0u8
+        assert content.find_item(r, content.id_hash(NS, names[i])).is_some()
+    }
+}
